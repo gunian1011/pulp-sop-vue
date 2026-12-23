@@ -1,7 +1,8 @@
 <script setup>
-import { onMounted, computed, ref } from 'vue'
+import { onMounted, computed, ref, watch } from 'vue'
 import { useDbStore } from './stores/db'
 import { useSettingsStore } from './stores/settings'
+import { useCloudStore } from './stores/cloud'
 import { useUiStore } from './stores/ui'
 import AppSidebar from './components/AppSidebar.vue'
 import TopToolbar from './components/TopToolbar.vue'
@@ -18,6 +19,7 @@ import CalcPanel from './components/CalcPanel.vue'
 
 const db = useDbStore()
 const settings = useSettingsStore()
+const cloud = useCloudStore()
 const ui = useUiStore()
 const isNarrow = ref(window.innerWidth < 900)
 const onResize = () => {
@@ -28,7 +30,16 @@ onMounted(async () => {
   await db.init()
   document.documentElement.style.setProperty('--fs', settings.fontSize + 'px')
   window.addEventListener('resize', onResize)
+  // 自动同步：启动即拉取云端数据
+  if (settings.cloud.auto && cloud.ready) cloud.pull(true)
 })
+
+// 自动同步：工艺单变更后延迟上传
+watch(
+  () => db.sheets,
+  () => cloud.schedulePush(),
+  { deep: true }
+)
 
 const modalComponent = computed(() => ({
   editor: SheetEditor,

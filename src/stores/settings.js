@@ -29,11 +29,15 @@ export const useSettingsStore = defineStore('settings', {
       mode: localStorage.getItem(K.cloud) || 'gist',
       token: localStorage.getItem('cl_t') || '',
       gistId: localStorage.getItem('cl_g') || '',
+      url: localStorage.getItem('cl_u') || '',
+      key: localStorage.getItem('cl_k') || '',
       auto: localStorage.getItem('cl_a') === '1'
     }
   }),
   getters: {
-    cloudReady: (s) => !!(s.cloud.token && s.cloud.gistId),
+    // gist 模式需要 token + gistId；custom 模式只需要接口地址
+    cloudReady: (s) =>
+      s.cloud.mode === 'custom' ? !!s.cloud.url : !!(s.cloud.token && s.cloud.gistId),
     aiReady: (s) => !!s.ai.key
   },
   actions: {
@@ -51,6 +55,8 @@ export const useSettingsStore = defineStore('settings', {
       localStorage.setItem(K.cloud, this.cloud.mode)
       localStorage.setItem('cl_t', this.cloud.token)
       localStorage.setItem('cl_g', this.cloud.gistId)
+      localStorage.setItem('cl_u', this.cloud.url)
+      localStorage.setItem('cl_k', this.cloud.key)
       localStorage.setItem('cl_a', this.cloud.auto ? '1' : '0')
     }
   }

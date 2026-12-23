@@ -2,10 +2,13 @@
 import { computed } from 'vue'
 import { useDbStore } from '../stores/db'
 import { useUiStore } from '../stores/ui'
+import { useCloudStore } from '../stores/cloud'
 
 const db = useDbStore()
 const ui = useUiStore()
+const cloud = useCloudStore()
 const title = computed(() => db.active?.title || '纯框架模式')
+const cloudLabel = computed(() => (cloud.busy ? '☁️ 同步中…' : '☁️ 云同步'))
 </script>
 
 <template>
@@ -16,7 +19,7 @@ const title = computed(() => db.active?.title || '纯框架模式')
     </div>
     <div class="tba">
       <button class="btn ai" @click="ui.openModal('gai')">🤖 AI识图</button>
-      <button class="btn p" @click="ui.openModal('cloud')">☁️ 云同步</button>
+      <button class="btn p" :disabled="cloud.busy" @click="ui.openModal('cloud')">{{ cloudLabel }}</button>
       <button class="btn a" @click="ui.say('导入：待迁移')">📥 导入</button>
       <button class="btn p" @click="() => window.print()">🖨️ 打印</button>
       <button class="btn" @click="ui.toggleMore()">⚙️ 更多 ▾</button>

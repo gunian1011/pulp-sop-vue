@@ -65,6 +65,13 @@ npm run build:single  # 单文件 HTML（dist-single/index.html，可双击直�
   - 全链路调度（`src/stores/ai.js`）：多图读取进度、工艺单入库、生产记录按班次入库 + 不足 3 班二次复核、自动匹配或指定工艺单、逐条日志与错误回执
   - 识图面板（`src/components/AiGaiDialog.vue`）：模式切换、点击/拖拽多图、预览删除、补充文字信息、进度条、日志、入库回执、跳转结果工艺单
   - 入口：顶部「🤖 AI识图」/ 侧栏「AI 识图入库」/ 更多菜单 / AI 配置弹窗
+- **云同步全链路（第三阶段已完成）**
+  - 底层接口（`src/services/cloudApi.js`）：GitHub Gist `create / push / pull / list` 与自定义 REST JSON `GET / PUT`，401/403/404/422 统一中文错误，Gist 内容 `truncated` 时自动走 `raw_url` 取全文
+  - 同步调度（`src/stores/cloud.js`）：`mkBundle`（工艺单 + 插件 + 湿化学品 + 纸病 + 对话，`__bundle:2`）、`mkGist` 一键建库、`push` / `pull`、`scan` 扫描账号下已有云库、`schedulePush` 变更后 1.2s 防抖上传、拉取后 3s 内不回传
+  - 旧数据兼容（`src/utils/normalize.js`）：单文件版 V1.x/V14 字段 `category/subtitle/specs/certTag/lines.name·furnish·csf·highlight/ratios.actual/notices/transitionAlerts/paperMachine` 双向映射，原字段保留以便回传
+  - 配置弹窗（`src/components/CloudSync.vue`）：模式切换、Token / Gist ID、扫描并选择已有云库、自动同步开关、一键新建、拉取、上传、状态与日志
+  - 自动同步：打开即拉取（`auto` + 已绑定时），工艺单变更自动上传；首次同步真实台账时清除演示数据
+  - 与单文件版共用同一 Gist，数据包向后兼容（原有字段全部保留）
 - AI 顾问：会话 UI、模型配置读取、占位回复
 - 湿部/纸病/改纸/岗位/插件/计算器：可用入口与本地可用逻辑
   - 纸病预测：本地经验库 + 关键词检索
@@ -75,7 +82,6 @@ npm run build:single  # 单文件 HTML（dist-single/index.html，可双击直�
 
 ## 待迁移（第三阶段）
 
-- 云同步：`mkGist / pullCl / pushCl`（GitHub 私有 Gist、自定义 REST JSON）
 - 导入导出：Excel/CSV/JSON 全量往返、当前单导出
 - 插件运行时：`runAllPlgs()` 执行沙箱
 - 打印模板、原图对照、排产禁忌、湿部化工百科的完整交互

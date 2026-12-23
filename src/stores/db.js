@@ -1,6 +1,8 @@
 import { defineStore } from 'pinia'
 import * as idb from '../services/idb'
 import { todayStr, normDate } from '../utils/format'
+import { normSheet, normSheets } from '../utils/normalize'
+import { useSettingsStore } from './settings'
 
 export const CATS = [
   '白芯烟包', '康美包', '利乐包', '液包原纸', '本色纸杯', '纸杯原纸', '重包白卡',
@@ -104,17 +106,21 @@ export const useDbStore = defineStore('db', {
   actions: {
     async init() {
       if (this.ready) return
-      let list = await idb.getAll()
+      let list = normSheets(await idb.getAll())
       if (!list.length) {
-        list = demoSheets()
-        for (const rec of list) await idb.put(rec)
+        // 已绑定云端时不注入演示数据，避免与真实台账混在一起
+        const settings = useSettingsStore()
+        if (!settings.cloudReady) {
+          list = demoSheets().map((x) => ({ ...normSheet(x), _demo: 1 }))
+          for (const rec of list) await idb.put(rec)
+        }
       }
       this.sheets = list.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.updatedAt || 0) - (a.updatedAt || 0))
       this.activeId = this.sheets[0]?.id || null
       this.ready = true
     },
     async save(sheet) {
-      const rec = { ...sheet, date: normDate(sheet.date), updatedAt: Date.now() }
+      const rec = { ...normSheet(sheet), date: normDate(sheet.date), updatedAt: Date.now() }
       await idb.put(rec)
       const i = this.sheets.findIndex((x) => x.id === rec.id)
       if (i >= 0) this.sheets.splice(i, 1, rec)
