@@ -1,0 +1,82 @@
+---
+AIGC:
+    Label: "1"
+    ContentProducer: 001191440300708461136T1XGW3
+    ProduceID: 2a443055bea937807057272501dcbb7b_2c90e4d1fe4011f1912e5254009b0b6d
+    ReservedCode1: PCouaL2C3Uw14nVdgXCkLaBuuJjr2clW4A8WdPyK3dSyCoMXdV1iJdT9mfeLQAfR6DbljE2WYCSAcxoQw3SokXGl6gHJqC7LTXihW/AwJZYnUmwbwmGROUfCu/vVojngXjB/jFB9b9heV+9avq9Lv7asz8naTqsGohIwWKb88I/iuiLRwb2P9DDV4ys=
+    ContentPropagator: 001191440300708461136T1XGW3
+    PropagateID: 2a443055bea937807057272501dcbb7b_2c90e4d1fe4011f1912e5254009b0b6d
+    ReservedCode2: PCouaL2C3Uw14nVdgXCkLaBuuJjr2clW4A8WdPyK3dSyCoMXdV1iJdT9mfeLQAfR6DbljE2WYCSAcxoQw3SokXGl6gHJqC7LTXihW/AwJZYnUmwbwmGROUfCu/vVojngXjB/jFB9b9heV+9avq9Lv7asz8naTqsGohIwWKb88I/iuiLRwb2P9DDV4ys=
+---
+
+# 造纸工艺智能云台账 · Vue3 版
+
+原项目 [gunian1011/pulp-sop](https://github.com/gunian1011/pulp-sop)（原生 HTML/CSS/JS 单页应用，约 1270 行）的 Vue3 重构骨架。
+
+## 技术栈
+
+| 项 | 选型 |
+| --- | --- |
+| 框架 | Vue 3.5（`<script setup>`） |
+| 状态 | Pinia 2（`db` / `settings` / `ui` 三个 store） |
+| 路由 | Vue Router 4（hash 模式，兼容 `file://` 与 GitHub Pages） |
+| 构建 | Vite 6 |
+| 样式 | 沿用原 `style.css`（转为 `src/styles/main.css`） |
+| 存储 | 原有 IndexedDB 封装为 `services/idb.js`，localStorage 配置收口到 settings store |
+
+## 目录结构
+
+```
+src/
+├── App.vue                 # 布局 + 弹窗分发
+├── main.js
+├── router/index.js         # /process /production /analysis /chat
+├── stores/
+│   ├── db.js               # 工艺单库、筛选、CRUD、示例数据
+│   ├── settings.js         # 字体、AI 配置、云同步配置
+│   └── ui.js               # 侧栏、Toast、弹窗、更多菜单
+├── services/idb.js         # IndexedDB 封装
+├── utils/format.js         # pad2/todayStr/normDate/cleanList/deepAudit 等纯函数
+├── views/                  # 四个主视图
+├── components/             # 侧栏、工具栏、标签页、8 个弹窗
+└── styles/                 # main.css（原样式）+ app.css（Vue 补丁）
+```
+
+## 快速开始
+
+```bash
+npm install
+npm run dev        # 开发服务器
+npm run build      # 产物输出 dist/
+npm run build:single  # 单文件 HTML（dist-single/index.html，可双击直接打开）
+```
+
+## 已迁移能力
+
+- 侧栏目录：搜索、分类筛选、快速筛选（全部 / 含生产 / 重点）、选中态
+- 工艺单详情：原料磨浆、配比、注意事项、转产红线、抄纸标准
+- 关键项缺失审计（`deepAudit`）
+- 实际生产记录列表 + 新增班次（表单校验、写回 IndexedDB）
+- 预测分析：标准值 vs 实际均值、完整性提示、分析结论沉淀
+- AI 顾问：会话 UI、模型配置读取、占位回复
+- 湿部/纸病/改纸/岗位/插件/计算器：可用入口与本地可用逻辑
+  - 纸病预测：本地经验库 + 关键词检索
+  - 改纸分析：双工艺单结构化差异表
+  - 岗位分析：本地快生成，可写回工艺单
+  - 计算器：松厚度/紧度、助剂流量、边渗速查
+  - 插件：JSON 安装到本机并展示列表
+
+## 待迁移（第二阶段）
+
+- AI 识图全链路：`runGai / callGai / smartMatchSheet`、多图上传、进度条、结果自动入库
+- 云同步：`mkGist / pullCl / pushCl`（GitHub 私有 Gist、自定义 REST JSON）
+- 导入导出：Excel/CSV/JSON 全量往返、当前单导出
+- 插件运行时：`runAllPlgs()` 执行沙箱
+- 打印模板、原图对照、排产禁忌、湿部化工百科的完整交互
+
+## 迁移策略说明
+
+原项目为全局函数 + 直接 DOM 写入（`$()` 173 处、`innerHTML` 33 处、字符串 `onclick` 50 处、`localStorage` 47 处），
+Vue3 版采取「先收口数据层与布局，再逐步组件化交互」的重构路线，而非机械包装：
+样式表原样复用，`localStorage` 键名与原项目对齐，便于后续把旧数据直接搬入新库。
+*（内容由AI生成，仅供参考）*
