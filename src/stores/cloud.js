@@ -7,7 +7,7 @@ import { normSheets } from '../utils/normalize'
 
 // 与原项目 mkBundle 保持同构的同步数据包键位
 const LS = {
-  plugins: 'sop_plugins',
+  plugins: 'sop_plgs',
   wetChem: 'sop_wet_chem_data',
   defects: 'sop_dfs',
   chat: 'sop_chat_sessions'

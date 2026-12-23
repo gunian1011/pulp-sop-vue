@@ -43,3 +43,62 @@ html, body, #app { height: 100%; }
 
 .chip { display: inline-block; font-size: 11.5px; padding: 1px 7px; border-radius: 10px; background: #eff6ff; color: var(--a); margin-right: 5px; }
 .warn-chip { background: #fef3c7; color: var(--pr); }
+
+/* ================= 第三批 A 组：纸病库 / 改纸分析 / 岗位分析 / 插件管理 ================= */
+
+/* 纸病库弹窗 */
+.df-sec { border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 10px; background: #fff; margin-bottom: 10px; }
+.df-hd { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12.5px; margin-bottom: 6px; }
+.df-grp { margin: 6px 0; }
+.df-lv { font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 6px; display: inline-block; margin-bottom: 4px; }
+.df-lv.lv-高 { background: #fee2e2; color: #b91c1c; }
+.df-lv.lv-中 { background: #fef3c7; color: #b45309; }
+.df-lv.lv-低 { background: #dcfce7; color: #15803d; }
+.df-cb { border: 1px solid #e2e8f0; border-radius: 6px; padding: 6px 8px; margin-bottom: 5px; background: #fff; }
+.df-t { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; cursor: pointer; font-size: 12.5px; font-weight: 600; }
+.df-name { color: #0f172a; }
+.df-arw { margin-left: auto; color: var(--mu); font-weight: 700; }
+.df-bd { margin-top: 5px; border-top: 1px dashed #e2e8f0; padding-top: 5px; }
+.df-row { font-size: 12.5px; line-height: 1.68; color: #334155; }
+.df-row b { color: #0f172a; }
+
+/* 改纸分析弹窗 */
+.co-wrap { display: flex; gap: 10px; align-items: flex-start; margin-top: 10px; }
+.co-col { flex: 1; min-width: 0; }
+.co-hd { font-size: 12.5px; font-weight: 700; color: #0f766e; border-left: 3px solid #0f766e; padding-left: 6px; margin-bottom: 6px; }
+.co-grp { margin-bottom: 8px; }
+.co-gt { font-size: 12px; font-weight: 600; color: #334155; margin: 4px 0; }
+.co-col table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.co-col th, .co-col td { border: 1px solid #e2e8f0; padding: 3px 6px; text-align: left; vertical-align: top; }
+.co-col th { background: #f1f5f9; font-weight: 600; white-space: nowrap; }
+.co-col tr.df td { background: #fffbeb; }
+.co-sec { border: 1px solid #e2e8f0; border-radius: 6px; padding: 6px 8px; margin-bottom: 6px; background: #fff; }
+.co-st { font-size: 12.5px; font-weight: 700; color: #0f766e; margin-bottom: 3px; }
+.co-ul { margin: 0; padding-left: 18px; }
+.co-ul li { font-size: 12.5px; line-height: 1.7; color: #1e293b; margin: 2px 0; }
+@media (max-width: 900px) { .co-wrap { flex-direction: column; } }
+
+/* 岗位分析弹窗 */
+.ra-body { margin-top: 10px; }
+.ra-hd { font-size: 12.5px; font-weight: 700; color: #0369a1; margin-bottom: 6px; }
+.ra-cd { border: 1px solid #e2e8f0; border-left: 3px solid #0369a1; border-radius: 6px; padding: 6px 9px; margin-bottom: 6px; background: #fff; }
+.ra-t { font-size: 12.5px; font-weight: 700; color: #0f172a; margin-bottom: 2px; }
+.ra-x { font-size: 12.5px; line-height: 1.7; color: #334155; }
+.ra-pre { white-space: pre-wrap; font-size: 12.5px; line-height: 1.75; margin: 0; font-family: inherit; color: #1e293b; }
+
+/* 插件管理弹窗 */
+.pl-warn { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; border-radius: 6px; padding: 6px 9px; font-size: 12.5px; font-weight: 600; }
+.pl-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.pl-hd { font-size: 12.5px; font-weight: 600; color: #334155; margin: 10px 0 4px; }
+.pl-item { border: 1px solid #e2e8f0; border-radius: 6px; padding: 6px 9px; margin-bottom: 6px; background: #fff; }
+.pl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pl-on { display: flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+.pl-on span.off { color: var(--mu); text-decoration: line-through; font-weight: 600; }
+.pl-desc { font-size: 12px; color: var(--mu); }
+.pl-ops { margin-left: auto; display: flex; gap: 5px; }
+.pl-meta { font-size: 11.5px; color: var(--mu); margin-top: 3px; }
+.pl-code { margin: 6px 0 0; padding: 6px 8px; background: #0f172a; color: #e2e8f0; border-radius: 6px; font-size: 11.5px; line-height: 1.6; max-height: 220px; overflow: auto; white-space: pre-wrap; }
+.pl-logs { max-height: 180px; overflow: auto; border: 1px solid #e2e8f0; border-radius: 6px; padding: 4px 8px; background: #fff; }
+.pl-log { display: flex; gap: 8px; font-size: 12px; line-height: 1.8; color: #334155; border-bottom: 1px dashed #f1f5f9; }
+.pl-log.bad { color: #b91c1c; }
+.pl-lt { color: var(--mu); white-space: nowrap; }

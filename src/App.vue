@@ -3,6 +3,7 @@ import { onMounted, computed, ref, watch } from 'vue'
 import { useDbStore } from './stores/db'
 import { useSettingsStore } from './stores/settings'
 import { useCloudStore } from './stores/cloud'
+import { usePluginStore } from './stores/plugin'
 import { useUiStore } from './stores/ui'
 import AppSidebar from './components/AppSidebar.vue'
 import TopToolbar from './components/TopToolbar.vue'
@@ -26,6 +27,7 @@ import OriginalImage from './components/OriginalImage.vue'
 const db = useDbStore()
 const settings = useSettingsStore()
 const cloud = useCloudStore()
+const plugin = usePluginStore()
 const ui = useUiStore()
 const isNarrow = ref(window.innerWidth < 900)
 const onResize = () => {
@@ -42,12 +44,28 @@ onMounted(async () => {
   })
   // 自动同步：启动即拉取云端数据
   if (settings.cloud.auto && cloud.ready) cloud.pull(true)
+  // 插件运行时：启动时执行一次已启用插件（空库/无插件时内部自动跳过）
+  plugin.init()
+  try {
+    await plugin.runAll(db, ui)
+  } catch (e) {
+    console.warn('[插件启动执行失败]', e)
+  }
 })
 
 // 自动同步：工艺单变更后延迟上传
 watch(
   () => db.sheets,
   () => cloud.schedulePush(),
+  { deep: true }
+)
+
+// 插件列表变更（安装/启用/停用/删除）后自动执行一次
+watch(
+  () => plugin.list,
+  () => {
+    plugin.runAll(db, ui)
+  },
   { deep: true }
 )
 
