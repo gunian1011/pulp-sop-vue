@@ -1,0 +1,23 @@
+{
+  "name": "pulp-sop-vue",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "造纸工艺智能云台账 · Vue3 重构版（pulp-sop 迁移骨架）",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "build:single": "vite build --mode single"
+  },
+  "dependencies": {
+    "pinia": "^2.3.0",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "vite": "^6.0.7",
+    "vite-plugin-singlefile": "^2.0.3"
+  }
+}
