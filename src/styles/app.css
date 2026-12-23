@@ -6,13 +6,30 @@ html, body, #app { height: 100%; }
 .sl-item.on { background: #eff6ff; border-left-color: var(--a); }
 
 .ws { flex: 1; overflow: auto; padding: 12px; }
-.page { background: #fff; border: 1px solid var(--bd); border-radius: 8px; padding: 14px; margin-bottom: 12px; }
+/* 纸张页样式完全沿用 main.css 的原版 A4 版式（.page 210mm×297mm），此处不再覆盖 */
 .page h2 { font-size: 16px; color: var(--p); margin-bottom: 4px; }
 .page .sub { font-size: 12px; color: var(--mu); margin-bottom: 10px; }
 
-.kv { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 6px 12px; font-size: 12.5px; }
-.kv div { display: flex; gap: 6px; }
-.kv b { color: var(--mu); font-weight: 500; min-width: 62px; }
+/* 班次 pill 容器（.sp 单按钮样式由 main.css 提供） */
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* 定义列表：键值成对展示 */
+.dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 10px; font-size: 12.5px; }
+.dl dt { color: var(--mu); font-weight: 600; }
+.dl dd { margin: 0; color: var(--p); }
+
+/* 墨盒卡片内数值沿用主样式字重，避免被外层网格规则干扰 */
+.kb .kv { font-size: calc(var(--fs) * 1.02); font-weight: 700; }
+
+/* 规则引擎 / 分析卡片列表统一缩进（视图内直接使用 <ul> 时） */
+.ac ul { margin: 0; padding: 4px 10px 6px 22px; }
+.ac ul li { margin: 2px 0; line-height: 1.62; font-size: 12.5px; }
+.ai-ul { margin: 0; padding: 6px 10px 7px 24px; }
+.ai-ul li { margin: 2px 0; line-height: 1.62; font-size: 12.5px; color: #1e293b; }
+
+/* 表单控件在窄屏下不溢出 */
+.fgr input, .fgr textarea, .fgr select { width: 100%; box-sizing: border-box; }
+.tw { overflow-x: auto; }
 
 .empty { text-align: center; color: var(--mu); padding: 36px 16px; font-size: 13px; }
 

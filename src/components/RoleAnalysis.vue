@@ -3,7 +3,7 @@ import { ref, computed } from 'vue'
 import BaseModal from './BaseModal.vue'
 import { useDbStore } from '../stores/db'
 import { useUiStore } from '../stores/ui'
-import { nowStr, deepAudit } from '../utils/format'
+import { nowStr, auditIssues } from '../utils/format'
 
 const db = useDbStore()
 const ui = useUiStore()
@@ -15,7 +15,7 @@ const sheet = computed(() => db.active)
 function generate() {
   const s = sheet.value
   if (!s) return ui.say('请先选择工艺单')
-  const issues = deepAudit(s)
+  const issues = auditIssues(s)
   out.value = [
     `岗位：${s.cat} · ${s.spec || '未标注定量'}`,
     `核心职责：按《${s.title}》标准执行配浆、网部、压榨、干燥与成纸检验`,
@@ -30,7 +30,15 @@ function generate() {
 async function saveToSheet() {
   if (!out.value) return ui.say('先生成分析')
   const s = sheet.value
-  s.analysis = [...(s.analysis || []), { t: nowStr(), text: out.value }]
+  s.analysis = [
+    ...(s.analysis || []),
+    {
+      type: 'field',
+      title: '👷 岗位职责与注意方向',
+      createdAt: nowStr(),
+      items: out.value.split('\n').filter(Boolean)
+    }
+  ]
   await db.save(s)
   ui.say('已写入预测分析')
   emit('close')

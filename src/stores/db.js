@@ -85,17 +85,43 @@ export const useDbStore = defineStore('db', {
       this.activeId = id
     },
     createBlank() {
+      // 纯框架：不含任何示例 / 演示业务数据，字段结构与单文件版 V14 一致
       return {
-        id: uid(), cat: '试机打样', title: '新建工艺单', sub: '', date: todayStr(), spec: '', tags: '',
-        lines: [], ratios: [], notes: [], tabs: [],
-        pm: { title: '', speed: '', cust: [], layers: [], wet: [], grid: [], notes: [] },
-        productionRecords: [], analysis: [], imageData: '', updatedAt: Date.now()
+        id: uid(), cat: '试机打样', title: '新建工艺单', sub: '', date: todayStr(), spec: '', tags: '', docNo: '',
+        lines: [], ratios: [], notes: [], notices: [], tabs: [], transitionAlerts: [], highlightNoticeIndex: null,
+        pm: {
+          enabled: false, title: '', speed: '',
+          customerSpecs: [], layerWeights: [], wetEndChem: [], wireCoating: [], precautions: [],
+          cust: [], layers: [], wet: [], grid: [], notes: []
+        },
+        productionRecords: [], analysis: [], aiCraft: [], imageData: '', updatedAt: Date.now()
       }
     },
+    // 新增班次：新班次插到首位（视图与规则引擎均以 productionRecords[0] 为最新班次）
     addProduction(rec) {
       const sheet = this.active
       if (!sheet) return
-      sheet.productionRecords = [...(sheet.productionRecords || []), rec]
+      sheet.productionRecords = [rec, ...(sheet.productionRecords || [])]
+      return this.save(sheet)
+    },
+    // 覆盖编辑指定序号的班次
+    updateProduction(index, rec) {
+      const sheet = this.active
+      if (!sheet) return
+      const list = [...(sheet.productionRecords || [])]
+      if (index == null || index < 0 || index >= list.length) return
+      list.splice(index, 1, rec)
+      sheet.productionRecords = list
+      return this.save(sheet)
+    },
+    // 删除指定序号的班次
+    removeProduction(index) {
+      const sheet = this.active
+      if (!sheet) return
+      const list = [...(sheet.productionRecords || [])]
+      if (index == null || index < 0 || index >= list.length) return
+      list.splice(index, 1)
+      sheet.productionRecords = list
       return this.save(sheet)
     }
   }
