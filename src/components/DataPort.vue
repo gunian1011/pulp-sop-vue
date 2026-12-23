@@ -118,7 +118,7 @@ function doPullCloud() {
 
     <div style="border:1px solid #e2e8f0;border-radius:8px;padding:10px">
       <div style="font-size:12.5px;font-weight:700;color:#0f766e;margin-bottom:7px">导入</div>
-      <input type="file" accept=".json,application/json" style="font-size:12px" @change="onFile" />
+      <input type="file" accept=".json,.txt,application/json,text/plain" style="font-size:12px" @change="onFile" />
       <div v-if="parseErr" class="mb w" style="margin-top:8px">{{ fileName }}：{{ parseErr }}</div>
       <div v-else-if="pending.length" class="mb ok" style="margin-top:8px">
         {{ fileName }}：识别到 {{ pending.length }} 份工艺单<template v-if="dupCount">，其中 {{ dupCount }} 份与本机同 ID（合并时按文件内容覆盖）</template>
