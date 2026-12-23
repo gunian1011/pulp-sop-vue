@@ -1,0 +1,31 @@
+<script setup>
+import { computed } from 'vue'
+import { useDbStore } from '../stores/db'
+import { useUiStore } from '../stores/ui'
+
+const db = useDbStore()
+const ui = useUiStore()
+const title = computed(() => db.active?.title || '纯框架模式')
+</script>
+
+<template>
+  <div class="tb">
+    <div class="tbl">
+      <button class="btn" @click="ui.toggleSidebar()">☰ 目录</button>
+      <strong>{{ title }}</strong>
+    </div>
+    <div class="tba">
+      <button class="btn ai" @click="ui.openModal('ai')">🤖 AI识图</button>
+      <button class="btn p" @click="ui.openModal('cloud')">☁️ 云同步</button>
+      <button class="btn a" @click="ui.say('导入：待迁移')">📥 导入</button>
+      <button class="btn p" @click="() => window.print()">🖨️ 打印</button>
+      <button class="btn" @click="ui.toggleMore()">⚙️ 更多 ▾</button>
+      <div class="more-menu" :class="{ hidden: !ui.moreOpen }">
+        <button @click="ui.openModal('editor')">✏️ 编辑制浆标准</button>
+        <button @click="ui.openModal('role')">👷 AI岗位分析</button>
+        <button @click="ui.say('导出当前(.json)：待迁移')">📤 导出当前(.json)</button>
+        <button class="d" @click="db.remove(db.activeId)">🗑️ 删除当前工艺单</button>
+      </div>
+    </div>
+  </div>
+</template>
