@@ -17,6 +17,11 @@ import RoleAnalysis from './components/RoleAnalysis.vue'
 import PluginManager from './components/PluginManager.vue'
 import CalcPanel from './components/CalcPanel.vue'
 import DataPort from './components/DataPort.vue'
+import VersionLog from './components/VersionLog.vue'
+import WetChemWiki from './components/WetChemWiki.vue'
+import TransitionRule from './components/TransitionRule.vue'
+import PaperMachineEditor from './components/PaperMachineEditor.vue'
+import OriginalImage from './components/OriginalImage.vue'
 
 const db = useDbStore()
 const settings = useSettingsStore()
@@ -31,6 +36,10 @@ onMounted(async () => {
   await db.init()
   document.documentElement.style.setProperty('--fs', settings.fontSize + 'px')
   window.addEventListener('resize', onResize)
+  // 点击空白处关闭顶栏「更多」菜单
+  window.addEventListener('click', () => {
+    if (ui.moreOpen) ui.toggleMore()
+  })
   // 自动同步：启动即拉取云端数据
   if (settings.cloud.auto && cloud.ready) cloud.pull(true)
 })
@@ -52,7 +61,12 @@ const modalComponent = computed(() => ({
   role: RoleAnalysis,
   plugin: PluginManager,
   calc: CalcPanel,
-  data: DataPort
+  data: DataPort,
+  version: VersionLog,
+  wetChem: WetChemWiki,
+  transition: TransitionRule,
+  paperMachine: PaperMachineEditor,
+  origImage: OriginalImage
 }[ui.modal] || null))
 
 const toastText = computed(() => ui.toast)

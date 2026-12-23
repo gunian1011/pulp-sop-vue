@@ -23,6 +23,14 @@ watch(
   }
 )
 
+// 顶栏「🏭 + 新增生产班次」入口：跳到本页后自动打开空白班次表单
+watch(
+  () => ui.prodNewTick,
+  () => {
+    if (ui.prodNewTick > 0 && sheet.value) openEditor(null)
+  }
+)
+
 const cur = computed(() => {
   const list = recs.value
   if (!list.length) return null

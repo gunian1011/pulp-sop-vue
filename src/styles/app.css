@@ -12,6 +12,14 @@ html, body, #app { height: 100%; }
 
 /* 班次 pill 容器（.sp 单按钮样式由 main.css 提供） */
 .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+/* 通用药丸筛选按钮（排产禁忌、湿部化工等弹窗内复用） */
+.pills button { padding: 4px 10px; font-size: 12px; font-weight: 600; border: 1px solid var(--bd); background: #fff; color: #334155; border-radius: 999px; cursor: pointer; }
+.pills button.on { background: var(--a); border-color: var(--a); color: #fff; }
+.hint { margin: 0; font-size: 12px; color: var(--mu); }
+/* 可编辑矩阵表（抄纸与化工标准编辑弹窗） */
+.mtx td { padding: 3px 4px; }
+.mtx input { width: 100%; box-sizing: border-box; padding: 3px 5px; font-size: 12px; border: 1px solid var(--bdd); border-radius: 4px; background: #fff; }
+.mtx th { font-size: 12px; }
 
 /* 定义列表：键值成对展示 */
 .dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 10px; font-size: 12.5px; }

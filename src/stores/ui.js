@@ -5,7 +5,10 @@ export const useUiStore = defineStore('ui', {
     sidebarOpen: typeof window !== 'undefined' ? window.innerWidth > 900 : true,
     toast: '',
     moreOpen: false,
+    // 顶栏「+ 新增生产班次」信号：自增触发生产页打开空白班次表单
+    prodNewTick: 0,
     modal: null // null | 'editor' | 'ai' | 'gai' | 'cloud' | 'defect' | 'coater' | 'role' | 'plugin' | 'calc'
+      // | 'version' | 'wetChem' | 'transition' | 'paperMachine' | 'origImage' | 'data'
   }),
   actions: {
     toggleSidebar(force) {
@@ -25,6 +28,10 @@ export const useUiStore = defineStore('ui', {
     },
     toggleMore() {
       this.moreOpen = !this.moreOpen
+    },
+    requestNewProduction() {
+      this.moreOpen = false
+      this.prodNewTick++
     }
   }
 })

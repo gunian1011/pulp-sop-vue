@@ -21,14 +21,34 @@ export const useDbStore = defineStore('db', {
   }),
   getters: {
     active: (s) => s.sheets.find((x) => x.id === s.activeId) || null,
+    // 侧栏分类药丸：原版 CATS ∪ 实际数据分类（空分类标灰 em）
+    catList: (s) => {
+      const used = new Set(s.sheets.map((x) => x.cat || '未分类'))
+      return {
+        list: ['全部', ...new Set([...used, ...CATS])],
+        used
+      }
+    },
+    // 与原版 rSb 的筛选链一致：分类 → 快捷筛选(prod/hl/pm/pl) → 全文 JSON 检索（排除原图）
     filtered: (s) => {
       const kw = s.keyword.trim().toLowerCase()
       return s.sheets.filter((sh) => {
-        if (s.catFilter !== '全部' && sh.cat !== s.catFilter) return false
-        if (s.quickFilter === 'hl' && !(sh.tags || '').includes('重点')) return false
+        if (s.catFilter !== '全部' && (sh.cat || '未分类') !== s.catFilter) return false
+        const hp = (sh.lines || []).length > 0 || (sh.ratios || []).length > 0
+        const hm = !!(sh.paperMachine && sh.paperMachine.enabled)
+        if (s.quickFilter === 'prod' && !(sh.productionRecords || []).length) return false
+        if (s.quickFilter === 'hl') {
+          const hl =
+            (sh.lines || []).some((l) => l.highlight || l.hi) ||
+            typeof sh.highlightNoticeIndex === 'number' ||
+            String(sh.tags || '').includes('重点')
+          if (!hl) return false
+        }
+        if (s.quickFilter === 'pm' && !(hm && !hp)) return false
+        if (s.quickFilter === 'pl' && !(hp && !hm)) return false
         if (!kw) return true
-        const hay = [sh.title, sh.sub, sh.cat, sh.spec, sh.tags, ...(sh.notes || [])].join(' ').toLowerCase()
-        return hay.includes(kw)
+        const plain = JSON.parse(JSON.stringify({ ...sh, imageData: '' }))
+        return JSON.stringify(plain).toLowerCase().includes(kw)
       })
     }
   },
@@ -42,7 +62,10 @@ export const useDbStore = defineStore('db', {
       this.ready = true
     },
     async save(sheet) {
-      const rec = { ...normSheet(sheet), date: normDate(sheet.date), updatedAt: Date.now() }
+      // 剥掉 Vue 响应式代理，否则 IndexedDB 结构化克隆会失败
+      const rec = JSON.parse(
+        JSON.stringify({ ...normSheet(sheet), date: normDate(sheet.date), updatedAt: Date.now() })
+      )
       await idb.put(rec)
       const i = this.sheets.findIndex((x) => x.id === rec.id)
       if (i >= 0) this.sheets.splice(i, 1, rec)
