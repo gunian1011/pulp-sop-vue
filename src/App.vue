@@ -1,0 +1,53 @@
+<script setup>
+import { onMounted, computed, ref } from 'vue'
+import { useDbStore } from './stores/db'
+import { useSettingsStore } from './stores/settings'
+import { useUiStore } from './stores/ui'
+import AppSidebar from './components/AppSidebar.vue'
+import TopToolbar from './components/TopToolbar.vue'
+import ViewTabs from './components/ViewTabs.vue'
+import SheetEditor from './components/SheetEditor.vue'
+import AiCenter from './components/AiCenter.vue'
+import CloudSync from './components/CloudSync.vue'
+import DefectPredict from './components/DefectPredict.vue'
+import ChangeOver from './components/ChangeOver.vue'
+import RoleAnalysis from './components/RoleAnalysis.vue'
+import PluginManager from './components/PluginManager.vue'
+import CalcPanel from './components/CalcPanel.vue'
+
+const db = useDbStore()
+const settings = useSettingsStore()
+const ui = useUiStore()
+
+onMounted(async () => {
+  await db.init()
+  document.documentElement.style.setProperty('--fs', settings.fontSize + 'px')
+})
+
+const modalComponent = computed(() => ({
+  editor: SheetEditor,
+  ai: AiCenter,
+  cloud: CloudSync,
+  defect: DefectPredict,
+  coater: ChangeOver,
+  role: RoleAnalysis,
+  plugin: PluginManager,
+  calc: CalcPanel
+}[ui.modal] || null))
+
+const toastText = computed(() => ui.toast)
+</script>
+
+<template>
+  <div class="sb-mask" :class="{ on: ui.sidebarOpen && isNarrow }" @click="ui.toggleSidebar(false)"></div>
+  <div class="toast" :class="{ hidden: !toastText }">{{ toastText }}</div>
+
+  <AppSidebar />
+  <main class="ma">
+    <TopToolbar />
+    <ViewTabs />
+    <router-view />
+  </main>
+
+  <component :is="modalComponent" v-if="modalComponent" @close="ui.closeModal()" />
+</template>
