@@ -12,9 +12,16 @@ const issues = computed(() => deepAudit(sheet.value))
 
 <template>
   <div class="ws">
-    <div v-if="!sheet" class="page" style="text-align:center;padding:38px 18px">
-      <h2>造纸工艺云台账 · Vue3 版</h2>
-      <p class="sub">左侧新建/选择工艺单，或从 AI 识图、导入、云同步开始。</p>
+    <div v-if="!sheet" class="page" style="text-align:center;padding:34px 18px">
+      <h2>{{ db.sheets.length ? '未选中工艺单' : '框架已就绪 · 暂无数据' }}</h2>
+      <p class="sub" style="margin-top:6px">
+        框架本体不含任何业务数据。数据来源：你的云端库拉取、导入 JSON 备份、手动新建。
+      </p>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px">
+        <button class="btn p" @click="ui.openModal('cloud')">☁️ 从云端拉取</button>
+        <button class="btn a" @click="ui.openModal('data')">🗂️ 导入本地备份</button>
+        <button class="btn" @click="ui.openModal('editor')">✏️ 手动新建工艺单</button>
+      </div>
     </div>
 
     <template v-else>

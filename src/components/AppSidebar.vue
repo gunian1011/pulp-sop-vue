@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useDbStore, CATS } from '../stores/db'
 import { useUiStore } from '../stores/ui'
+import { exportAllJson } from '../services/exchange'
 
 const db = useDbStore()
 const ui = useUiStore()
@@ -11,6 +12,19 @@ const quickFilters = [
   { k: 'prod', t: '🏭含生产' },
   { k: 'hl', t: '🟩重点' }
 ]
+
+function doExportAll() {
+  if (!db.sheets.length) return ui.say('本机暂无数据，无可导出内容', 3000)
+  const n = exportAllJson(db.sheets)
+  ui.say(`已导出全库 ${n} 份工艺单`, 3500)
+}
+
+async function doClear() {
+  if (!db.sheets.length) return ui.say('本机库已是空的', 2500)
+  if (!confirm(`将清空本机 ${db.sheets.length} 份工艺单（云端库不受影响，可重新拉取）。确定？`)) return
+  await db.clearAll()
+  ui.say('本机库已清空', 3000)
+}
 
 const cats = computed(() => ['全部', ...CATS.filter((c) => db.sheets.some((s) => s.cat === c))])
 </script>
@@ -70,9 +84,9 @@ const cats = computed(() => ['全部', ...CATS.filter((c) => db.sheets.some((s) 
     </div>
 
     <div class="sbf">
-      <button class="bm" @click="ui.say('导出全库：待迁移')">导出全库</button>
-      <button class="bm" @click="ui.say('导入：待迁移')">导入</button>
-      <button class="bm" style="color:#b91c1c" @click="db.clearAll()">清空库</button>
+      <button class="bm" @click="doExportAll">导出全库</button>
+      <button class="bm" @click="ui.openModal('data')">导入</button>
+      <button class="bm" style="color:#b91c1c" @click="doClear">清空库</button>
     </div>
   </aside>
 </template>

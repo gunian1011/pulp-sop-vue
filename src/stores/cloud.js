@@ -183,11 +183,6 @@ export const useCloudStore = defineStore('cloud', {
         // 云端为单文件版结构时做字段兼容映射，原字段保留以便回传
         const list = normSheets(sheets).filter((x) => x && x.id)
 
-        // 首次同步真实台账时清掉演示数据，避免混入
-        for (const old of await idb.getAll()) {
-          if (old && old._demo) await idb.del(old.id)
-        }
-
         // 逐条落库，保留本机已有 id 的覆盖语义
         for (const rec of list) await idb.put(rec)
         // 附属数据回写
@@ -221,6 +216,11 @@ export const useCloudStore = defineStore('cloud', {
     schedulePush() {
       const settings = useSettingsStore()
       if (!settings.cloud.auto || !this.ready || this.pulling) return
+      // 本机库为空时绝不上传：防止清空本机库后自动把云端数据一起清掉
+      if (!useDbStore().sheets.length) {
+        this.log('本机库为空，已跳过自动上传（云端数据未受影响）')
+        return
+      }
       // 刚拉取完的 3 秒内不回传，避免拉取结果被立刻覆盖上传
       if (this._pullAt && Date.now() - this._pullAt < 3000) return
       clearTimeout(this._t)

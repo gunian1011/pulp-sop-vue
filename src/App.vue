@@ -16,6 +16,7 @@ import ChangeOver from './components/ChangeOver.vue'
 import RoleAnalysis from './components/RoleAnalysis.vue'
 import PluginManager from './components/PluginManager.vue'
 import CalcPanel from './components/CalcPanel.vue'
+import DataPort from './components/DataPort.vue'
 
 const db = useDbStore()
 const settings = useSettingsStore()
@@ -50,7 +51,8 @@ const modalComponent = computed(() => ({
   coater: ChangeOver,
   role: RoleAnalysis,
   plugin: PluginManager,
-  calc: CalcPanel
+  calc: CalcPanel,
+  data: DataPort
 }[ui.modal] || null))
 
 const toastText = computed(() => ui.toast)

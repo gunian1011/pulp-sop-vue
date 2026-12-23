@@ -32,10 +32,11 @@ src/
 ├── main.js
 ├── router/index.js         # /process /production /analysis /chat
 ├── stores/
-│   ├── db.js               # 工艺单库、筛选、CRUD、示例数据
+│   ├── db.js               # 工艺单库、筛选、CRUD、外部数据导入（无内置业务数据）
 │   ├── settings.js         # 字体、AI 配置、云同步配置
 │   └── ui.js               # 侧栏、Toast、弹窗、更多菜单
 ├── services/idb.js         # IndexedDB 封装
+├── services/exchange.js    # 数据交换（JSON/CSV 导入导出，仅逻辑不含数据）
 ├── utils/format.js         # pad2/todayStr/normDate/cleanList/deepAudit 等纯函数
 ├── views/                  # 四个主视图
 ├── components/             # 侧栏、工具栏、标签页、8 个弹窗
@@ -50,6 +51,26 @@ npm run dev        # 开发服务器
 npm run build      # 产物输出 dist/
 npm run build:single  # 单文件 HTML（dist-single/index.html，可双击直接打开）
 ```
+
+## 数据与框架分离（重要）
+
+本仓库是**纯框架**：源码、构建产物、`docs/index.html` 中均不含任何工艺单、示例数据或模板业务数据。
+
+| 项 | 位置 |
+| --- | --- |
+| 框架代码 | 本仓库（不含任何业务数据） |
+| 运行时数据 | 浏览器 IndexedDB（`pulp_sop_vue` / `sheets`），首次打开为空 |
+| 权威数据源 | 你的独立存储：GitHub 私有 Gist 或自定义 REST JSON 接口，打开即拉取 |
+
+数据进入本机的三条通道：
+
+1. **云端拉取**：`☁️ 云同步` 填 Token + Gist ID（或自定义接口），一键 `⬇️ 拉取到本机`；勾选「自动同步」后每次打开自动拉取。
+2. **文件导入**：`📥 导入` → 选择 JSON（工艺单数组 / `{ sheets: [...] }` / 单份对象均可）→ 合并导入或覆盖导入。
+3. **手动新建**：`✏️ 手动新建工艺单`。
+
+数据导出（`📥 导入` 面板内）：全库 JSON（与原单文件版结构一致，可直接回灌旧版）、当前单 JSON、工艺单清单 CSV、生产记录明细 CSV（UTF-8 BOM，Excel 双击不乱码）。
+
+保护规则：本机库为空时**不会**自动上传云端，避免清空本机后误清云端；清空库只影响本机，云端数据需重新拉取即可恢复。
 
 ## 已迁移能力
 
@@ -70,7 +91,7 @@ npm run build:single  # 单文件 HTML（dist-single/index.html，可双击直�
   - 同步调度（`src/stores/cloud.js`）：`mkBundle`（工艺单 + 插件 + 湿化学品 + 纸病 + 对话，`__bundle:2`）、`mkGist` 一键建库、`push` / `pull`、`scan` 扫描账号下已有云库、`schedulePush` 变更后 1.2s 防抖上传、拉取后 3s 内不回传
   - 旧数据兼容（`src/utils/normalize.js`）：单文件版 V1.x/V14 字段 `category/subtitle/specs/certTag/lines.name·furnish·csf·highlight/ratios.actual/notices/transitionAlerts/paperMachine` 双向映射，原字段保留以便回传
   - 配置弹窗（`src/components/CloudSync.vue`）：模式切换、Token / Gist ID、扫描并选择已有云库、自动同步开关、一键新建、拉取、上传、状态与日志
-  - 自动同步：打开即拉取（`auto` + 已绑定时），工艺单变更自动上传；首次同步真实台账时清除演示数据
+  - 自动同步：打开即拉取（`auto` + 已绑定时），工艺单变更自动上传；本机空库时跳过上传
   - 与单文件版共用同一 Gist，数据包向后兼容（原有字段全部保留）
 - AI 顾问：会话 UI、模型配置读取、占位回复
 - 湿部/纸病/改纸/岗位/插件/计算器：可用入口与本地可用逻辑
@@ -82,7 +103,7 @@ npm run build:single  # 单文件 HTML（dist-single/index.html，可双击直�
 
 ## 待迁移（第三阶段）
 
-- 导入导出：Excel/CSV/JSON 全量往返、当前单导出
+- 导入导出增强：Excel（.xlsx）多工作表往返（当前为 JSON + CSV）
 - 插件运行时：`runAllPlgs()` 执行沙箱
 - 打印模板、原图对照、排产禁忌、湿部化工百科的完整交互
 - AI 顾问真实多轮：`sendChat / adoptChat` 接入 `callGai`
