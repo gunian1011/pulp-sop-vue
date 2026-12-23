@@ -58,6 +58,13 @@ npm run build:single  # 单文件 HTML（dist-single/index.html，可双击直�
 - 关键项缺失审计（`deepAudit`）
 - 实际生产记录列表 + 新增班次（表单校验、写回 IndexedDB）
 - 预测分析：标准值 vs 实际均值、完整性提示、分析结论沉淀
+- **AI 识图全链路（第二阶段已完成）**
+  - `callGai`（`src/services/ai.js`）：Gemini 原生 `generateContent`（inlineData）+ OpenAI 官方 + 任意 OpenAI 兼容中转，120s 超时、429 免费额度提示、thinking 段过滤
+  - 提示词逐字迁移（`src/services/prompts.js`）：工艺单识别、生产记录识别、班次补漏二次复核三段提示词，仅参数化日期与补充文字
+  - 解析入库（`src/services/aiParse.js`）：markdown 清洗、无年份强制当年、班次归一、`sheetFromAi` / `prodRecordFromAi` / `smartMatchSheet` / `chkMatch` / `applyAiCraft`
+  - 全链路调度（`src/stores/ai.js`）：多图读取进度、工艺单入库、生产记录按班次入库 + 不足 3 班二次复核、自动匹配或指定工艺单、逐条日志与错误回执
+  - 识图面板（`src/components/AiGaiDialog.vue`）：模式切换、点击/拖拽多图、预览删除、补充文字信息、进度条、日志、入库回执、跳转结果工艺单
+  - 入口：顶部「🤖 AI识图」/ 侧栏「AI 识图入库」/ 更多菜单 / AI 配置弹窗
 - AI 顾问：会话 UI、模型配置读取、占位回复
 - 湿部/纸病/改纸/岗位/插件/计算器：可用入口与本地可用逻辑
   - 纸病预测：本地经验库 + 关键词检索
@@ -66,13 +73,13 @@ npm run build:single  # 单文件 HTML（dist-single/index.html，可双击直�
   - 计算器：松厚度/紧度、助剂流量、边渗速查
   - 插件：JSON 安装到本机并展示列表
 
-## 待迁移（第二阶段）
+## 待迁移（第三阶段）
 
-- AI 识图全链路：`runGai / callGai / smartMatchSheet`、多图上传、进度条、结果自动入库
 - 云同步：`mkGist / pullCl / pushCl`（GitHub 私有 Gist、自定义 REST JSON）
 - 导入导出：Excel/CSV/JSON 全量往返、当前单导出
 - 插件运行时：`runAllPlgs()` 执行沙箱
 - 打印模板、原图对照、排产禁忌、湿部化工百科的完整交互
+- AI 顾问真实多轮：`sendChat / adoptChat` 接入 `callGai`
 
 ## 迁移策略说明
 

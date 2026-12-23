@@ -37,6 +37,7 @@ const cats = computed(() => ['全部', ...CATS.filter((c) => db.sheets.some((s) 
       <button class="sbt te" @click="ui.say('湿部化工百科：待迁移')">🧪 湿部化工</button>
       <button class="sbt w" @click="ui.say('排产禁忌：待迁移')">🚫 排产禁忌</button>
       <button class="sbt" @click="ui.openModal('calc')">📐 松厚/流量</button>
+      <button class="sbt" style="grid-column:1/-1" @click="ui.openModal('gai')">🤖 AI 识图入库</button>
       <button class="sbt" style="grid-column:1/-1" @click="ui.openModal('plugin')">🧩 插件扩展</button>
     </div>
 

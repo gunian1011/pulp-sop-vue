@@ -5,7 +5,7 @@ export const useUiStore = defineStore('ui', {
     sidebarOpen: typeof window !== 'undefined' ? window.innerWidth > 900 : true,
     toast: '',
     moreOpen: false,
-    modal: null // null | 'editor' | 'ai' | 'cloud' | 'defect' | 'coater' | 'role' | 'plugin'
+    modal: null // null | 'editor' | 'ai' | 'gai' | 'cloud' | 'defect' | 'coater' | 'role' | 'plugin' | 'calc'
   }),
   actions: {
     toggleSidebar(force) {

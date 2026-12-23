@@ -41,13 +41,14 @@ function save() {
         <div class="fgr full"><label>兼容/中转接口 Base URL</label><input v-model="form.baseUrl" placeholder="https://api.siliconflow.cn/v1" /></div>
       </div>
       <button class="btn p" style="margin-top:6px" @click="save">💾 保存 API 配置</button>
+      <button class="btn ai" style="margin-top:6px;margin-left:6px" @click="ui.openModal('gai')">🚀 打开 AI 识图</button>
     </div>
 
     <div class="uz" style="margin-top:10px">
-      <div><strong>识图入口（待迁移）</strong></div>
+      <div><strong>识图已可用</strong></div>
       <p class="sub" style="margin-top:6px">
-        原项目的图片读取、进度条、多图提交、提示词拼装与结果入库逻辑（runGai / callGai / smartMatchSheet）
-        属于第二阶段迁移内容，当前版本保留配置位与调用壳。
+        工艺单识别、生产记录识别、多图合并、进度条与结果自动入库（runGai / callGai / smartMatchSheet）已迁移到本版本：
+        顶部【🤖 AI识图】打开识图面板，先在这里配好 API Key 即可使用。
       </p>
     </div>
   </BaseModal>

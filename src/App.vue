@@ -8,6 +8,7 @@ import TopToolbar from './components/TopToolbar.vue'
 import ViewTabs from './components/ViewTabs.vue'
 import SheetEditor from './components/SheetEditor.vue'
 import AiCenter from './components/AiCenter.vue'
+import AiGaiDialog from './components/AiGaiDialog.vue'
 import CloudSync from './components/CloudSync.vue'
 import DefectPredict from './components/DefectPredict.vue'
 import ChangeOver from './components/ChangeOver.vue'
@@ -18,15 +19,21 @@ import CalcPanel from './components/CalcPanel.vue'
 const db = useDbStore()
 const settings = useSettingsStore()
 const ui = useUiStore()
+const isNarrow = ref(window.innerWidth < 900)
+const onResize = () => {
+  isNarrow.value = window.innerWidth < 900
+}
 
 onMounted(async () => {
   await db.init()
   document.documentElement.style.setProperty('--fs', settings.fontSize + 'px')
+  window.addEventListener('resize', onResize)
 })
 
 const modalComponent = computed(() => ({
   editor: SheetEditor,
   ai: AiCenter,
+  gai: AiGaiDialog,
   cloud: CloudSync,
   defect: DefectPredict,
   coater: ChangeOver,

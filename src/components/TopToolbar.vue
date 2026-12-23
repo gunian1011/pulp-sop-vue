@@ -15,7 +15,7 @@ const title = computed(() => db.active?.title || '纯框架模式')
       <strong>{{ title }}</strong>
     </div>
     <div class="tba">
-      <button class="btn ai" @click="ui.openModal('ai')">🤖 AI识图</button>
+      <button class="btn ai" @click="ui.openModal('gai')">🤖 AI识图</button>
       <button class="btn p" @click="ui.openModal('cloud')">☁️ 云同步</button>
       <button class="btn a" @click="ui.say('导入：待迁移')">📥 导入</button>
       <button class="btn p" @click="() => window.print()">🖨️ 打印</button>
