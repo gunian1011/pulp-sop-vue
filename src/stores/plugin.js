@@ -84,12 +84,24 @@ export const usePluginStore = defineStore('plugin', {
         okList.push(normPlugin(item))
       })
       if (!okList.length) return { ok: false, msg: bad[0] || '没有可用插件' }
-      // 同 id 覆盖
+      // 同 id 或同名视为更新覆盖：避免重复安装同名插件后堆叠执行
       const map = new Map(this.list.map((p) => [p.id, p]))
-      okList.forEach((p) => map.set(p.id, { ...p, on: true }))
+      const byName = new Map(this.list.map((p) => [p.name, p]))
+      let added = 0
+      let updated = 0
+      okList.forEach((p) => {
+        const hit = map.get(p.id) || byName.get(p.name)
+        if (hit) {
+          updated++
+          map.set(hit.id, { ...hit, ...p, id: hit.id, name: hit.name || p.name, createdAt: hit.createdAt, on: true })
+        } else {
+          added++
+          map.set(p.id, { ...p, on: true })
+        }
+      })
       this.list = [...map.values()]
       this.save()
-      return { ok: true, added: okList.length, skipped: bad.length, names: okList.map((p) => p.name) }
+      return { ok: true, added, updated, skipped: bad.length, names: okList.map((p) => p.name) }
     },
     toggle(id) {
       this.list = this.list.map((p) => (p.id === id ? { ...p, on: p.on === false } : p))

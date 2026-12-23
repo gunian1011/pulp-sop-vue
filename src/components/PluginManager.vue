@@ -21,7 +21,7 @@ const enabledCount = computed(() => plugin.enabled.length)
 
 onMounted(() => plugin.init())
 
-function installText() {
+async function installText() {
   const t = raw.value.trim()
   if (!t) return ui.say('请粘贴插件 JSON')
   let r
@@ -32,8 +32,10 @@ function installText() {
   }
   if (!r.ok) return ui.say(r.msg)
   raw.value = ''
-  ui.say(`已安装 ${r.added} 个插件${r.skipped ? `，跳过 ${r.skipped} 条` : ''}`)
-  runOnce()
+  pendingDel.value = ''
+  kw.value = ''
+  await runOnce(true)
+  ui.say(`已安装 ${r.added} 个插件${r.updated ? `，更新 ${r.updated} 个同名插件` : ''}${r.skipped ? `，跳过 ${r.skipped} 条` : ''}`)
 }
 
 function pickFile(ev) {
@@ -62,18 +64,25 @@ function doRemove(id) {
   const p = plugin.list.find((x) => x.id === id)
   plugin.remove(id)
   pendingDel.value = ''
+  kw.value = ''
+  runOnce(true)
   ui.say(`已移除插件：${p ? p.name : id}`)
 }
 
-async function runOnce() {
+async function runOnce(silent = false) {
   if (runningLocal.value) return
   if (!db.ready || !db.sheets.length) {
-    ui.say('库为空，插件未执行')
+    if (!silent) ui.say('库为空，插件未执行')
+    return
+  }
+  if (!plugin.enabled.length) {
+    if (!silent) ui.say('当前无启用插件，未执行')
     return
   }
   runningLocal.value = true
   try {
     await plugin.runAll(db, ui)
+    if (silent) return
     const last = plugin.logs[0]
     ui.say(last ? `运行完成：${last.ok ? '成功' : '有异常，见运行日志'}` : '无启用插件')
   } finally {
